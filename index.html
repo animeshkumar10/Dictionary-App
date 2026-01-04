@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordQuest | Modern Dictionary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="container mx-auto px-4 py-16 max-w-xl">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white text-center">
+                <h1 class="text-3xl font-extrabold tracking-tight">WordQuest</h1>
+                <p class="opacity-80 mt-1">Explore definitions and pronunciations</p>
+            </div>
+
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex gap-2">
+                    <input type="text" id="wordInput" placeholder="Search a word..." 
+                        class="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    <button id="searchBtn" class="bg-blue-600 text-white px-5 py-3 rounded-xl hover:bg-blue-700 transition-colors font-semibold">
+                        Search
+                    </button>
+                </div>
+                <p id="errorMessage" class="text-red-500 text-sm mt-3 hidden"></p>
+            </div>
+
+            <div id="resultArea" class="p-8 hidden animate-fade-in">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 id="displayWord" class="text-4xl font-bold text-gray-800 capitalize"></h2>
+                        <span id="phoneticText" class="text-blue-600 font-medium block mt-1"></span>
+                    </div>
+                    <button id="playAudio" class="bg-blue-50 text-blue-600 p-4 rounded-full hover:bg-blue-100 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <span id="pos" class="italic text-sm font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-full uppercase"></span>
+                        <div class="mt-4">
+                            <h3 class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-1">Meaning</h3>
+                            <p id="definition" class="text-gray-700 text-lg leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-100">
+                        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-1">Example</h3>
+                        <p id="exampleSentence" class="text-gray-600 italic"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
